@@ -25,7 +25,15 @@ const routes: Routes = [
     loadChildren: () =>
       import('./features/transactions/transactions.module')
         .then(m => m.TransactionsModule)
-  }
+  },
+
+  {
+    path: 'dashboard',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./features/dashboard/dashboard.module')
+        .then(m => m.DashboardModule)
+  },
 
 ];  
 

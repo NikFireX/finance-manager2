@@ -1,22 +1,32 @@
 import { Component, OnInit } from '@angular/core';
 import { TransactionsService } from '../../../../core/services/transactions.service';
 import { CategoriesService } from '../../../../core/services/categories.service';
+import { AuthService } from '../../../../core/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-transactions-list',
   templateUrl: './transactions-list.component.html',
 })
 export class TransactionsListComponent implements OnInit {
-  displayedColumns = ['title', 'amount', 'type', 'category', 'date', 'actions'];
+  displayedColumns = ['title', 'amount', 'category', 'date', 'actions'];
 
   constructor(
     public service: TransactionsService,
     public categoriesService: CategoriesService,
+    private auth: AuthService,
+    private router: Router
   ) {}
+
   ngOnInit() {
-  this.service.load().subscribe();
-  this.categoriesService.load().subscribe();
-}
+    this.service.load().subscribe();
+    this.categoriesService.load().subscribe();
+  }
+
+  logout() {
+    this.auth.logout();
+    this.router.navigate(['/auth/login']);
+  }
 
   delete(id: number) {
     this.service.delete(id).subscribe();

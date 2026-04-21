@@ -1,54 +1,342 @@
 {
   "users": [
-    { "id": 1, "email": "admin@mail.com", "password": "1234" },
-    { "id": 2, "email": "user1@mail.com", "password": "1234" },
-    { "id": 3, "email": "user2@mail.com", "password": "1234" }
+    {
+      "id": 1,
+      "email": "admin@mail.com",
+      "password": "1234"
+    },
+    {
+      "id": 2,
+      "email": "user1@mail.com",
+      "password": "1234"
+    },
+    {
+      "id": 3,
+      "email": "user2@mail.com",
+      "password": "1234"
+    },
+    {
+      "email": "1",
+      "password": "123",
+      "id": 4
+    }
   ],
-
   "categories": [
-    { "id": 1, "name": "Food", "color": "#ff6384" },
-    { "id": 2, "name": "Transport", "color": "#36a2eb" },
-    { "id": 3, "name": "Shopping", "color": "#ffce56" },
-    { "id": 4, "name": "Salary", "color": "#4caf50" },
-    { "id": 5, "name": "Entertainment", "color": "#9c27b0" },
-    { "id": 6, "name": "Health", "color": "#f44336" }
+    {
+      "id": 1,
+      "name": "Food",
+      "color": "#ff6384"
+    },
+    {
+      "id": 2,
+      "name": "Transport",
+      "color": "#36a2eb"
+    },
+    {
+      "id": 3,
+      "name": "Shopping",
+      "color": "#ffce56"
+    },
+    {
+      "id": 4,
+      "name": "Salary",
+      "color": "#4caf50"
+    },
+    {
+      "id": 5,
+      "name": "Entertainment",
+      "color": "#9c27b0"
+    },
+    {
+      "id": 6,
+      "name": "Health",
+      "color": "#f44336"
+    },
+    {
+      "id": 7,
+      "name": "Other",
+      "color": "#ffffff"
+    }
   ],
-
   "transactions": [
-    { "id": 1, "title": "Salary January", "amount": 3000, "type": "income", "categoryId": 4, "date": "2024-01-01", "userId": 1 },
-    { "id": 2, "title": "Groceries", "amount": 120, "type": "expense", "categoryId": 1, "date": "2024-01-02", "userId": 1 },
-    { "id": 3, "title": "Taxi", "amount": 25, "type": "expense", "categoryId": 2, "date": "2024-01-03", "userId": 1 },
-    { "id": 4, "title": "Cinema", "amount": 40, "type": "expense", "categoryId": 5, "date": "2024-01-04", "userId": 1 },
-    { "id": 5, "title": "Pharmacy", "amount": 35, "type": "expense", "categoryId": 6, "date": "2024-01-05", "userId": 1 },
-
-    { "id": 6, "title": "Salary February", "amount": 3100, "type": "income", "categoryId": 4, "date": "2024-02-01", "userId": 1 },
-    { "id": 7, "title": "Restaurant", "amount": 80, "type": "expense", "categoryId": 1, "date": "2024-02-02", "userId": 1 },
-    { "id": 8, "title": "Bus", "amount": 10, "type": "expense", "categoryId": 2, "date": "2024-02-03", "userId": 1 },
-    { "id": 9, "title": "Clothes", "amount": 200, "type": "expense", "categoryId": 3, "date": "2024-02-05", "userId": 1 },
-    { "id": 10, "title": "Gym", "amount": 60, "type": "expense", "categoryId": 6, "date": "2024-02-06", "userId": 1 },
-
-    { "id": 11, "title": "Salary March", "amount": 3200, "type": "income", "categoryId": 4, "date": "2024-03-01", "userId": 1 },
-    { "id": 12, "title": "Pizza", "amount": 50, "type": "expense", "categoryId": 1, "date": "2024-03-02", "userId": 1 },
-    { "id": 13, "title": "Taxi", "amount": 30, "type": "expense", "categoryId": 2, "date": "2024-03-03", "userId": 1 },
-    { "id": 14, "title": "Headphones", "amount": 150, "type": "expense", "categoryId": 3, "date": "2024-03-04", "userId": 1 },
-    { "id": 15, "title": "Netflix", "amount": 15, "type": "expense", "categoryId": 5, "date": "2024-03-05", "userId": 1 },
-
-    { "id": 16, "title": "Freelance", "amount": 800, "type": "income", "categoryId": 4, "date": "2024-01-10", "userId": 2 },
-    { "id": 17, "title": "Groceries", "amount": 90, "type": "expense", "categoryId": 1, "date": "2024-01-11", "userId": 2 },
-    { "id": 18, "title": "Uber", "amount": 20, "type": "expense", "categoryId": 2, "date": "2024-01-12", "userId": 2 },
-    { "id": 19, "title": "Game", "amount": 70, "type": "expense", "categoryId": 5, "date": "2024-01-13", "userId": 2 },
-    { "id": 20, "title": "Medicine", "amount": 25, "type": "expense", "categoryId": 6, "date": "2024-01-14", "userId": 2 },
-
-    { "id": 21, "title": "Part-time job", "amount": 1200, "type": "income", "categoryId": 4, "date": "2024-02-01", "userId": 2 },
-    { "id": 22, "title": "Food", "amount": 110, "type": "expense", "categoryId": 1, "date": "2024-02-02", "userId": 2 },
-    { "id": 23, "title": "Taxi", "amount": 35, "type": "expense", "categoryId": 2, "date": "2024-02-03", "userId": 2 },
-    { "id": 24, "title": "Shoes", "amount": 180, "type": "expense", "categoryId": 3, "date": "2024-02-04", "userId": 2 },
-    { "id": 25, "title": "Cinema", "amount": 45, "type": "expense", "categoryId": 5, "date": "2024-02-05", "userId": 2 },
-
-    { "id": 26, "title": "Scholarship", "amount": 500, "type": "income", "categoryId": 4, "date": "2024-01-01", "userId": 3 },
-    { "id": 27, "title": "Lunch", "amount": 40, "type": "expense", "categoryId": 1, "date": "2024-01-02", "userId": 3 },
-    { "id": 28, "title": "Bus", "amount": 8, "type": "expense", "categoryId": 2, "date": "2024-01-03", "userId": 3 },
-    { "id": 29, "title": "Books", "amount": 60, "type": "expense", "categoryId": 3, "date": "2024-01-04", "userId": 3 },
-    { "id": 30, "title": "Concert", "amount": 100, "type": "expense", "categoryId": 5, "date": "2024-01-05", "userId": 3 }
+    {
+      "id": 1,
+      "title": "Salary January",
+      "amount": 3000,
+      "type": "income",
+      "categoryId": 4,
+      "date": "2024-01-01",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "title": "Groceries",
+      "amount": 120,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-01-02",
+      "userId": 1
+    },
+    {
+      "id": 3,
+      "title": "Taxi",
+      "amount": 25,
+      "type": "expense",
+      "categoryId": 2,
+      "date": "2024-01-03",
+      "userId": 1
+    },
+    {
+      "id": 4,
+      "title": "Cinema",
+      "amount": 40,
+      "type": "expense",
+      "categoryId": 5,
+      "date": "2024-01-04",
+      "userId": 1
+    },
+    {
+      "id": 5,
+      "title": "Pharmacy",
+      "amount": 35,
+      "type": "expense",
+      "categoryId": 6,
+      "date": "2024-01-05",
+      "userId": 1
+    },
+    {
+      "id": 6,
+      "title": "Salary February",
+      "amount": 3100,
+      "type": "income",
+      "categoryId": 4,
+      "date": "2024-02-01",
+      "userId": 1
+    },
+    {
+      "id": 7,
+      "title": "Restaurant",
+      "amount": 80,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-02-02",
+      "userId": 1
+    },
+    {
+      "id": 8,
+      "title": "Bus",
+      "amount": 10,
+      "type": "expense",
+      "categoryId": 2,
+      "date": "2024-02-03",
+      "userId": 1
+    },
+    {
+      "id": 9,
+      "title": "Clothes",
+      "amount": 200,
+      "type": "expense",
+      "categoryId": 3,
+      "date": "2024-02-05",
+      "userId": 1
+    },
+    {
+      "id": 10,
+      "title": "Gym",
+      "amount": 60,
+      "type": "expense",
+      "categoryId": 6,
+      "date": "2024-02-06",
+      "userId": 1
+    },
+    {
+      "id": 11,
+      "title": "Salary March",
+      "amount": 3200,
+      "type": "income",
+      "categoryId": 4,
+      "date": "2024-03-01",
+      "userId": 1
+    },
+    {
+      "id": 12,
+      "title": "Pizza",
+      "amount": 50,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-03-02",
+      "userId": 1
+    },
+    {
+      "id": 13,
+      "title": "Taxi",
+      "amount": 30,
+      "type": "expense",
+      "categoryId": 2,
+      "date": "2024-03-03",
+      "userId": 1
+    },
+    {
+      "id": 14,
+      "title": "Headphones",
+      "amount": 150,
+      "type": "expense",
+      "categoryId": 3,
+      "date": "2024-03-04",
+      "userId": 1
+    },
+    {
+      "id": 15,
+      "title": "Netflix",
+      "amount": 15,
+      "type": "expense",
+      "categoryId": 5,
+      "date": "2024-03-05",
+      "userId": 1
+    },
+    {
+      "id": 16,
+      "title": "Freelance",
+      "amount": 800,
+      "type": "income",
+      "categoryId": 4,
+      "date": "2024-01-10",
+      "userId": 2
+    },
+    {
+      "id": 17,
+      "title": "Groceries",
+      "amount": 90,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-01-11",
+      "userId": 2
+    },
+    {
+      "id": 18,
+      "title": "Uber",
+      "amount": 20,
+      "type": "expense",
+      "categoryId": 2,
+      "date": "2024-01-12",
+      "userId": 2
+    },
+    {
+      "id": 19,
+      "title": "Game",
+      "amount": 70,
+      "type": "expense",
+      "categoryId": 5,
+      "date": "2024-01-13",
+      "userId": 2
+    },
+    {
+      "id": 20,
+      "title": "Medicine",
+      "amount": 25,
+      "type": "expense",
+      "categoryId": 6,
+      "date": "2024-01-14",
+      "userId": 2
+    },
+    {
+      "id": 21,
+      "title": "Part-time job",
+      "amount": 1200,
+      "type": "income",
+      "categoryId": 4,
+      "date": "2024-02-01",
+      "userId": 2
+    },
+    {
+      "id": 22,
+      "title": "Food",
+      "amount": 110,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-02-02",
+      "userId": 2
+    },
+    {
+      "id": 23,
+      "title": "Taxi",
+      "amount": 35,
+      "type": "expense",
+      "categoryId": 2,
+      "date": "2024-02-03",
+      "userId": 2
+    },
+    {
+      "id": 24,
+      "title": "Shoes",
+      "amount": 180,
+      "type": "expense",
+      "categoryId": 3,
+      "date": "2024-02-04",
+      "userId": 2
+    },
+    {
+      "id": 25,
+      "title": "Cinema",
+      "amount": 45,
+      "type": "expense",
+      "categoryId": 5,
+      "date": "2024-02-05",
+      "userId": 2
+    },
+    {
+      "id": 26,
+      "title": "Scholarship",
+      "amount": 500,
+      "type": "income",
+      "categoryId": 4,
+      "date": "2024-01-01",
+      "userId": 3
+    },
+    {
+      "id": 27,
+      "title": "Lunch",
+      "amount": 40,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-01-02",
+      "userId": 3
+    },
+    {
+      "id": 28,
+      "title": "Bus",
+      "amount": 8,
+      "type": "expense",
+      "categoryId": 2,
+      "date": "2024-01-03",
+      "userId": 3
+    },
+    {
+      "id": 29,
+      "title": "Books",
+      "amount": 60,
+      "type": "expense",
+      "categoryId": 3,
+      "date": "2024-01-04",
+      "userId": 3
+    },
+    {
+      "id": 30,
+      "title": "Concert",
+      "amount": 100,
+      "type": "expense",
+      "categoryId": 5,
+      "date": "2024-01-05",
+      "userId": 3
+    },
+    {
+      "title": "1",
+      "amount": 50,
+      "type": "expense",
+      "categoryId": "7",
+      "date": "2026-04-21",
+      "userId": 1,
+      "id": 31
+    }
   ]
 }

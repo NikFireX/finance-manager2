@@ -2,13 +2,13 @@ import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { TransactionsService } from '../../../../core/services/transactions.service';
 import { CategoriesService } from '../../../../core/services/categories.service';
-import { Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Input, Output, EventEmitter, OnChanges, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-transaction-form',
   templateUrl: './transaction-form.component.html',
 })
-export class TransactionFormComponent {
+export class TransactionFormComponent implements OnChanges, OnInit{
   form = this.fb.group({
     title: ['', Validators.required],
     amount: [0, Validators.required],

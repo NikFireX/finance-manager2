@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 })
 export class CategoriesService {
 
-  private api = `${environment.apiUrl}/users`;
+  private api = `${environment.apiUrl}/categories`;
 
   private _categories = signal<Category[]>([]);
 
