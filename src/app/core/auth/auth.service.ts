@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class AuthService {
-  private api = `http://127.0.0.1:3000/users`;
+  private api = `${environment.apiUrl}/users`;
 
   private _user = signal<User | null>(null);
 

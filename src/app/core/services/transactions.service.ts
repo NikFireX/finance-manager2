@@ -11,7 +11,7 @@ import { of } from 'rxjs';
   providedIn: 'root',
 })
 export class TransactionsService {
-  private api = `http://127.0.0.1:3000/transactions`;
+  private api = `${environment.apiUrl}/transactions`;
   // STATE
   private _transactions = signal<Transaction[]>([]);
   private _search = signal('');
