@@ -5,13 +5,12 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  templateUrl: './login.component.html'
+  templateUrl: './login.component.html',
 })
 export class LoginComponent {
-
   form = this.fb.group({
     email: ['', Validators.required],
-    password: ['', Validators.required]
+    password: ['', Validators.required],
   });
 
   error = '';
@@ -19,7 +18,7 @@ export class LoginComponent {
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,
-    private router: Router
+    private router: Router,
   ) {}
 
   submit() {
@@ -28,8 +27,11 @@ export class LoginComponent {
     const { email, password } = this.form.value;
 
     this.auth.login(email!, password!).subscribe({
-      next: () => this.router.navigate(['/']),
-      error: () => this.error = 'Invalid credentials'
+      next: () => {
+        this.router.navigate(['/transactions']).then(() => {
+          location.reload(); // быстрый фикс
+        });
+      },
     });
   }
 }

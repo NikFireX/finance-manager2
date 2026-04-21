@@ -11,7 +11,7 @@ import { of } from 'rxjs';
   providedIn: 'root',
 })
 export class TransactionsService {
-  private api = `${environment.apiUrl}/transactions`;
+  private api = `http://127.0.0.1:3000/transactions`;
   // STATE
   private _transactions = signal<Transaction[]>([]);
   private _search = signal('');
@@ -104,19 +104,20 @@ export class TransactionsService {
   // ACTIONS
 
   load() {
-  const user = this.auth.user();
+    const user = this.auth.user();
 
-  if (!user) {
-    this._transactions.set([]);
-    return of([]);
+    if (!user) {
+      console.log('NO USER → skip load');
+      this._transactions.set([]);
+      return of([]);
+    }
+
+    console.log('LOAD FOR USER:', user.id);
+
+    return this.http
+      .get<Transaction[]>(`${this.api}?userId=${user.id}`)
+      .pipe(tap((data) => this._transactions.set(data)));
   }
-
-  return this.http.get<Transaction[]>(
-    `${this.api}?userId=${user.id}`
-  ).pipe(
-    tap(data => this._transactions.set(data))
-  );
-}
 
   add(transaction: Omit<Transaction, 'id'>) {
     const user = this.auth.user();

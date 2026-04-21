@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "json": "json-server --watch db.json --port 3000"
+    "json": "json-server --watch db.json --host 0.0.0.0 --port 3000"
   },
   "private": true,
   "dependencies": {

@@ -3,12 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { User } from '../../shared/models/user.model';
 import { tap } from 'rxjs/operators';
 import { switchMap } from 'rxjs/operators';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private api = 'http://localhost:3000/users';
+  private api = `http://127.0.0.1:3000/users`;
 
   private _user = signal<User | null>(null);
 
@@ -20,19 +21,20 @@ export class AuthService {
   }
 
   login(email: string, password: string) {
-    return this.http
-      .get<User[]>(`${this.api}?email=${email}&password=${password}`)
-      .pipe(
-        tap((users) => {
-          if (users.length) {
-            this._user.set(users[0]);
-            localStorage.setItem('user', JSON.stringify(users[0]));
-          } else {
-            throw new Error('Invalid credentials');
-          }
-        }),
-      );
-  }
+  return this.http
+    .get<User[]>(`${this.api}?email=${email}&password=${password}`)
+    .pipe(
+      tap(users => {
+        console.log('LOGIN RESPONSE:', users);
+        if (users.length) {
+          this._user.set(users[0]);
+          localStorage.setItem('user', JSON.stringify(users[0]));
+        } else {
+          throw new Error('Invalid credentials');
+        }
+      })
+    );
+}
 
   logout() {
     this._user.set(null);

@@ -14,8 +14,9 @@ export class TransactionsListComponent implements OnInit {
     public categoriesService: CategoriesService,
   ) {}
   ngOnInit() {
-    
-  }
+  this.service.load().subscribe();
+  this.categoriesService.load().subscribe();
+}
 
   delete(id: number) {
     this.service.delete(id).subscribe();
