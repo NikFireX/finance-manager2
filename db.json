@@ -1,0 +1,35 @@
+{
+  "transactions": [
+    {
+      "id": 1,
+      "title": "Salary",
+      "amount": 1000,
+      "type": "income",
+      "categoryId": 2,
+      "date": "2024-01-01",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "title": "Food",
+      "amount": 100,
+      "type": "expense",
+      "categoryId": 1,
+      "date": "2024-01-02",
+      "userId": 2
+    }
+  ],
+  "categories": [
+    { "id": 1, "name": "Food", "color": "#ff6384" },
+    { "id": 2, "name": "Transport", "color": "#36a2eb" },
+    { "id": 3, "name": "Shopping", "color": "#ffce56" }
+  ],
+  "budgets": [],
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@mail.com",
+      "password": "1234"
+    }
+  ]
+}

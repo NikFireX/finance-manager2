@@ -1,0 +1,22 @@
+<div class="container mt-5 d-flex justify-content-center">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="w-25">
+
+    <h3>Login</h3>
+
+    <input class="form-control mb-2"
+           formControlName="email"
+           placeholder="Email">
+
+    <input class="form-control mb-2"
+           type="password"
+           formControlName="password"
+           placeholder="Password">
+
+    <button class="btn btn-primary w-100">Login</button>
+
+    <div *ngIf="error" class="text-danger mt-2">
+      {{ error }}
+    </div>
+
+  </form>
+</div>

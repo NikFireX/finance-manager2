@@ -1,0 +1,46 @@
+import { Component, OnInit } from '@angular/core';
+import { TransactionsService } from '../../../../core/services/transactions.service';
+import { CategoriesService } from '../../../../core/services/categories.service';
+
+@Component({
+  selector: 'app-transactions-list',
+  templateUrl: './transactions-list.component.html',
+})
+export class TransactionsListComponent implements OnInit {
+  displayedColumns = ['title', 'amount', 'type', 'category', 'date', 'actions'];
+
+  constructor(
+    public service: TransactionsService,
+    public categoriesService: CategoriesService,
+  ) {}
+  ngOnInit() {
+    
+  }
+
+  delete(id: number) {
+    this.service.delete(id).subscribe();
+  }
+
+  get sortField() {
+    return this.service['_sortField']();
+  }
+
+  get sortDir() {
+    return this.service['_sortDir']();
+  }
+
+  onPage(event: any) {
+    this.service.setPage(event.pageIndex);
+    this.service.setPageSize(event.pageSize);
+  }
+
+  editing: any = null;
+
+  edit(tx: any) {
+    this.editing = tx;
+  }
+
+  onSaved() {
+    this.editing = null;
+  }
+}

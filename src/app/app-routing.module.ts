@@ -1,10 +1,36 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from './core/guards/auth.guard';
+import { TransactionsResolver } from './core/resolvers/transactions.resolver';
+import { CategoriesResolver } from './core/resolvers/categories.resolver';
 
-const routes: Routes = [];
+const routes: Routes = [
+
+  {
+    path: '',
+    redirectTo: 'transactions',
+    pathMatch: 'full'
+  },
+
+  {
+    path: 'auth',
+    loadChildren: () =>
+      import('./features/auth/auth.module')
+        .then(m => m.AuthModule)
+  },
+
+  {
+    path: 'transactions',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./features/transactions/transactions.module')
+        .then(m => m.TransactionsModule)
+  }
+
+];  
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

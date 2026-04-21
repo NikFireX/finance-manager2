@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.badge {
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+table {
+  border-radius: 10px;
+  overflow: hidden;
+}

@@ -1,0 +1,48 @@
+import { Injectable, signal, computed } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { User } from '../../shared/models/user.model';
+import { tap } from 'rxjs/operators';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private api = 'http://localhost:3000/users';
+
+  private _user = signal<User | null>(null);
+
+  user = computed(() => this._user());
+  isAuthenticated = computed(() => !!this._user());
+
+  constructor(private http: HttpClient) {
+    this.restoreSession();
+  }
+
+  login(email: string, password: string) {
+    return this.http
+      .get<User[]>(`${this.api}?email=${email}&password=${password}`)
+      .pipe(
+        tap(users => {
+          if (users.length) {
+            this._user.set(users[0]);
+            localStorage.setItem('user', JSON.stringify(users[0]));
+          } else {
+            throw new Error('Invalid credentials');
+          }
+        })
+      );
+  }
+
+  logout() {
+    this._user.set(null);
+    localStorage.removeItem('user');
+  }
+
+  private restoreSession() {
+    const user = localStorage.getItem('user');
+    if (user) {
+      this._user.set(JSON.parse(user));
+    }
+  }
+}
