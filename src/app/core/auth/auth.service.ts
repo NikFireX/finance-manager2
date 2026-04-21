@@ -2,12 +2,12 @@ import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { User } from '../../shared/models/user.model';
 import { tap } from 'rxjs/operators';
+import { switchMap } from 'rxjs/operators';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
-
   private api = 'http://localhost:3000/users';
 
   private _user = signal<User | null>(null);
@@ -23,14 +23,14 @@ export class AuthService {
     return this.http
       .get<User[]>(`${this.api}?email=${email}&password=${password}`)
       .pipe(
-        tap(users => {
+        tap((users) => {
           if (users.length) {
             this._user.set(users[0]);
             localStorage.setItem('user', JSON.stringify(users[0]));
           } else {
             throw new Error('Invalid credentials');
           }
-        })
+        }),
       );
   }
 
@@ -45,4 +45,16 @@ export class AuthService {
       this._user.set(JSON.parse(user));
     }
   }
+
+  register(email: string, password: string) {
+  return this.http.get<User[]>(`${this.api}?email=${email}`).pipe(
+    switchMap(users => {
+      if (users.length) {
+        throw new Error('User already exists');
+      }
+
+      return this.http.post<User>(this.api, { email, password });
+    })
+  );
+}
 }

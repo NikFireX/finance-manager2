@@ -5,6 +5,7 @@ import { tap } from 'rxjs/operators';
 import { CategoriesService } from './categories.service';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth/auth.service';
+import { of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -103,12 +104,19 @@ export class TransactionsService {
   // ACTIONS
 
   load() {
-    const user = this.auth.user();
+  const user = this.auth.user();
 
-    return this.http
-      .get<Transaction[]>(`${this.api}?userId=${user?.id}`)
-      .pipe(tap((data) => this._transactions.set(data)));
+  if (!user) {
+    this._transactions.set([]);
+    return of([]);
   }
+
+  return this.http.get<Transaction[]>(
+    `${this.api}?userId=${user.id}`
+  ).pipe(
+    tap(data => this._transactions.set(data))
+  );
+}
 
   add(transaction: Omit<Transaction, 'id'>) {
     const user = this.auth.user();
