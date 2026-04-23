@@ -1,5 +1,6 @@
 <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom mb-2">
   <span class="fw-bold fs-5">💰 Finance Manager</span>
+  <span class="text-muted small">{{ auth.user()?.email }}</span>
   <div class="d-flex gap-2">
     <a routerLink="/transactions" class="btn btn-outline-secondary btn-sm">← Transactions</a>
     <button class="btn btn-outline-danger btn-sm" (click)="logout()">Logout</button>
@@ -9,32 +10,117 @@
 <div class="container mt-4">
   <h2 class="mb-4">Dashboard</h2>
 
+  <!-- PERIOD FILTER -->
+  <div class="card p-3 mb-4 shadow-sm">
+    <h6 class="mb-3 text-muted">Time Period</h6>
+
+    <div class="btn-group mb-3">
+      <button class="btn btn-sm"
+              [class.btn-primary]="period() === 'day'"
+              [class.btn-outline-primary]="period() !== 'day'"
+              (click)="setPeriod('day')">Day</button>
+      <button class="btn btn-sm"
+              [class.btn-primary]="period() === 'week'"
+              [class.btn-outline-primary]="period() !== 'week'"
+              (click)="setPeriod('week')">Week</button>
+      <button class="btn btn-sm"
+              [class.btn-primary]="period() === 'month'"
+              [class.btn-outline-primary]="period() !== 'month'"
+              (click)="setPeriod('month')">Month</button>
+      <button class="btn btn-sm"
+              [class.btn-primary]="period() === 'custom'"
+              [class.btn-outline-primary]="period() !== 'custom'"
+              (click)="setPeriod('custom')">Custom</button>
+    </div>
+
+    <!-- CUSTOM DATE RANGE -->
+    <div *ngIf="period() === 'custom'" class="d-flex gap-2 align-items-center">
+      <input type="date"
+             class="form-control form-control-sm"
+             style="max-width: 160px"
+             (change)="setCustomFrom($any($event.target).value)" />
+      <span class="text-muted">to</span>
+      <input type="date"
+             class="form-control form-control-sm"
+             style="max-width: 160px"
+             (change)="setCustomTo($any($event.target).value)" />
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
   <div class="row mb-4">
     <div class="col-md-3">
-      <div class="card p-3 text-center">
-        <h5>Income</h5>
-        <h3 class="text-success">{{ service.income() | currency }}</h3>
+      <div class="card p-3 text-center shadow-sm">
+        <h6 class="text-muted">Income</h6>
+        <h4 class="text-success mb-0">{{ filteredIncome() | currency }}</h4>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card p-3 text-center">
-        <h5>Expense</h5>
-        <h3 class="text-danger">{{ service.expense() | currency }}</h3>
+      <div class="card p-3 text-center shadow-sm">
+        <h6 class="text-muted">Spent</h6>
+        <h4 class="text-danger mb-0">{{ filteredExpense() | currency }}</h4>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card p-3 text-center">
-        <h5>Balance</h5>
-        <h3 [class.text-success]="service.balance() >= 0"
-            [class.text-danger]="service.balance() < 0">
-          {{ service.balance() | currency }}
-        </h3>
+      <div class="card p-3 text-center shadow-sm">
+        <h6 class="text-muted">Balance</h6>
+        <h4 class="mb-0"
+            [class.text-success]="filteredBalance() >= 0"
+            [class.text-danger]="filteredBalance() < 0">
+          {{ filteredBalance() | currency }}
+        </h4>
       </div>
     </div>
   </div>
 
-  <div class="card p-4" style="max-width: 500px">
-    <h5 class="mb-3">Spending by Category</h5>
-    <canvas baseChart [data]="chartData()" [type]="doughnutChartType"></canvas>
+  <div class="row">
+    <!-- CHART -->
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm">
+        <h5 class="mb-1">Spending Breakdown</h5>
+        <p class="text-muted small mb-3">{{ periodLabel() }}</p>
+
+        <div *ngIf="!hasData()" class="text-muted text-center py-5">
+          No transactions in this period
+        </div>
+
+        <canvas *ngIf="hasData()"
+                baseChart
+                [data]="categoryChartData()"
+                [type]="doughnutChartType">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- CATEGORY TOGGLES -->
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm">
+        <h5 class="mb-3">Categories</h5>
+        <p class="text-muted small mb-3">Click to show/hide in chart</p>
+
+        <div class="d-flex flex-column gap-2">
+          <div *ngFor="let cat of allCategories()"
+               class="d-flex align-items-center justify-content-between p-2 rounded"
+               style="cursor: pointer; border: 2px solid transparent;"
+               [style.border-color]="isCategoryEnabled(cat.id) ? cat.color : '#dee2e6'"
+               [style.opacity]="isCategoryEnabled(cat.id) ? '1' : '0.4'"
+               (click)="toggleCategory(cat.id)">
+
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle"
+                   style="width: 14px; height: 14px;"
+                   [style.background]="cat.color">
+              </div>
+              <span>{{ cat.name }}</span>
+            </div>
+
+            <span class="badge"
+                  [style.background]="isCategoryEnabled(cat.id) ? cat.color : '#aaa'">
+              {{ isCategoryEnabled(cat.id) ? 'ON' : 'OFF' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

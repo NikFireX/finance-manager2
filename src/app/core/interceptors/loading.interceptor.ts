@@ -5,20 +5,15 @@ import { UiService } from '../services/ui.service';
 
 @Injectable()
 export class LoadingInterceptor implements HttpInterceptor {
-
   constructor(private ui: UiService) {}
 
   intercept(req: any, next: any) {
-
-    // ❗ игнорируем auth-запросы
-    if (req.url.includes('users')) {
+    if (req.url.includes('users') || req.url.includes('limits')) {
       return next.handle(req);
     }
 
     this.ui.showLoader();
 
-    return next.handle(req).pipe(
-      finalize(() => this.ui.hideLoader())
-    );
+    return next.handle(req).pipe(finalize(() => this.ui.hideLoader()));
   }
 }

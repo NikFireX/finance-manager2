@@ -5,7 +5,7 @@ import { tap } from 'rxjs/operators';
 import { CategoriesService } from './categories.service';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth/auth.service';
-import { of } from 'rxjs';
+import { of, forkJoin  } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -187,4 +187,30 @@ export class TransactionsService {
 
     return this.transactions().slice(start, end);
   });
+
+  clearOldTransactions() {
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+  const old = this._transactions().filter(t =>
+    new Date(t.date) < thirtyDaysAgo
+  );
+
+  // delete all old ones sequentially via forkJoin
+  if (old.length === 0) {
+    return of([]);
+  }
+
+  const deletes = old.map(t =>
+    this.http.delete(`${this.api}/${t.id}`)
+  );
+
+  return forkJoin(deletes).pipe(
+    tap(() => {
+      this._transactions.update(list =>
+        list.filter(t => new Date(t.date) >= thirtyDaysAgo)
+      );
+    })
+  );
+}
 }
