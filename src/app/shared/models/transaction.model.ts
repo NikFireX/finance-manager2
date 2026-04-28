@@ -5,5 +5,4 @@ export interface Transaction {
   type: 'income' | 'expense';
   categoryId: number;
   date: string;
-  userId: number;
 }

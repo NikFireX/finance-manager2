@@ -1,8 +1,10 @@
 <app-loader></app-loader>
 
 <div *ngIf="ui.error()"
-     class="alert alert-danger"
-     style="position: fixed; top: 20px; right: 20px; z-index: 9999;">
+     style="position: fixed; top: 20px; right: 20px; z-index: 9999;
+            background: var(--bg-card); border: 1px solid rgba(248,113,113,0.3);
+            color: var(--danger); padding: 12px 20px; border-radius: var(--radius-md);
+            font-size: 13px; font-family: var(--font-body); box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
   {{ ui.error() }}
 </div>
 

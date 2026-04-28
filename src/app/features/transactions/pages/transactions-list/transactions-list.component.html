@@ -1,132 +1,136 @@
-<!-- HEADER -->
-<div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom mb-2">
-  <span class="fw-bold fs-5">💰 Finance Manager</span>
-  <span class="text-muted small">{{ auth.user()?.email }}</span>
-  <div class="d-flex gap-2">
-    <a routerLink="/dashboard" class="btn btn-outline-primary btn-sm">📊 Dashboard</a>
-    <button class="btn btn-outline-danger btn-sm" (click)="logout()">Logout</button>
+<!-- NAV -->
+<nav class="fm-nav">
+  <span class="fm-nav-brand">Financia</span>
+  <span class="fm-nav-user">{{ auth.user()?.email }}</span>
+  <div style="display: flex; gap: 8px;">
+    <a routerLink="/dashboard" class="fm-btn">Dashboard</a>
+    <button class="fm-btn fm-btn-danger" (click)="logout()">Sign Out</button>
   </div>
-</div>
+</nav>
 
-<div class="container mt-4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem;">
 
   <!-- BALANCE BAR -->
-  <div class="card p-3 mb-4 shadow-sm d-flex flex-row align-items-center justify-content-between">
-    <div class="d-flex gap-4">
-      <div>
-        <span class="text-muted small">Balance</span>
-        <div class="fw-bold fs-5"
-             [class.text-success]="service.balance() >= 0"
-             [class.text-danger]="service.balance() < 0">
+  <div class="fm-card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div style="display: flex; gap: 2.5rem; flex-wrap: wrap;">
+
+      <div class="fm-stat" style="min-width: 130px;">
+        <div class="fm-stat-label">Balance</div>
+        <div class="fm-stat-value"
+             [style.color]="service.balance() >= 0 ? 'var(--success)' : 'var(--danger)'">
           {{ service.balance() | currency }}
         </div>
       </div>
-      <div>
-        <span class="text-muted small">Income</span>
-        <div class="fw-bold text-success">{{ service.income() | currency }}</div>
+
+      <div class="fm-stat" style="min-width: 130px;">
+        <div class="fm-stat-label">Income</div>
+        <div class="fm-stat-value" style="color: var(--success);">{{ service.income() | currency }}</div>
       </div>
-      <div>
-        <span class="text-muted small">Spent</span>
-        <div class="fw-bold text-danger">{{ service.expense() | currency }}</div>
+
+      <div class="fm-stat" style="min-width: 130px;">
+        <div class="fm-stat-label">Spent</div>
+        <div class="fm-stat-value" style="color: var(--danger);">{{ service.expense() | currency }}</div>
       </div>
-      <div *ngIf="limitService.limit() !== null">
-        <span class="text-muted small">Limit</span>
-        <div class="fw-bold text-warning">{{ limitService.limit() | currency }}</div>
+
+      <div class="fm-stat" style="min-width: 130px;" *ngIf="limitService.limit() !== null">
+        <div class="fm-stat-label">Limit</div>
+        <div class="fm-stat-value" style="color: var(--accent);">{{ limitService.limit() | currency }}</div>
       </div>
+
     </div>
-    <button class="btn btn-outline-secondary btn-sm" (click)="openLimitModal()">
-      ⚙️ {{ limitService.limit() !== null ? 'Edit Limit' : 'Set Limit' }}
+
+    <button class="fm-btn" (click)="openLimitModal()" style="white-space: nowrap;">
+      {{ limitService.limit() !== null ? 'Edit Limit' : 'Set Limit' }}
     </button>
   </div>
 
-  <!-- WARNING BANNER -->
-  <div *ngIf="isUnderLimit"
-       class="alert alert-warning d-flex align-items-center gap-2 mb-4"
-       role="alert">
-    <span style="font-size: 1.4rem">⚠️</span>
+  <!-- WARNING -->
+  <div class="fm-warning" *ngIf="isUnderLimit">
+    <span style="font-size: 18px;">⚠</span>
     <div>
-      <strong>Low balance warning!</strong>
-      Your balance of <strong>{{ service.balance() | currency }}</strong>
-      is at or below your limit of <strong>{{ limitService.limit() | currency }}</strong>.
+      <strong>Low balance warning</strong> — your balance of
+      <strong>{{ service.balance() | currency }}</strong> has reached your limit of
+      <strong>{{ limitService.limit() | currency }}</strong>.
     </div>
   </div>
 
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="mb-0">Transactions</h2>
-    <button class="btn btn-outline-warning btn-sm" (click)="openConfirmModal()">
-      🗑 Clear Old Transactions
-    </button>
+  <!-- PAGE HEADER -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+    <h1 style="font-family: var(--font-display); font-size: 22px; margin: 0; color: var(--text-primary);">
+      Transactions
+    </h1>
+    <button class="fm-btn fm-btn-danger" (click)="openConfirmModal()">Clear Old</button>
   </div>
 
   <!-- FILTERS -->
-  <div class="card p-3 mb-4 shadow-sm">
-    <div class="row g-2">
-      <div class="col">
-        <input class="form-control" placeholder="Search..."
-               (input)="service.setSearch($any($event.target).value)" />
-      </div>
-      <div class="col">
-        <select class="form-control"
-                (change)="service.setTypeFilter($any($event.target).value)">
-          <option value="all">All Types</option>
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
-        </select>
-      </div>
-      <div class="col">
-        <select class="form-control"
-                (change)="service.setCategoryFilter($any($event.target).value ? +$any($event.target).value : null)">
-          <option value="">All Categories</option>
-          <option *ngFor="let c of categoriesService.categories()" [value]="c.id">
-            {{ c.name }}
-          </option>
-        </select>
-      </div>
+  <div class="fm-card" style="margin-bottom: 1.5rem;">
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px;">
+      <input class="fm-input" placeholder="Search transactions..."
+             (input)="service.setSearch($any($event.target).value)" />
+      <select class="fm-input" (change)="service.setTypeFilter($any($event.target).value)">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select class="fm-input"
+              (change)="service.setCategoryFilter($any($event.target).value ? +$any($event.target).value : null)">
+        <option value="">All Categories</option>
+        <option *ngFor="let c of categoriesService.categories()" [value]="c.id">{{ c.name }}</option>
+      </select>
     </div>
   </div>
 
-  <!-- FORM -->
-  <div class="card p-3 mb-4 shadow-sm">
-    <h5 class="mb-3">{{ editing ? 'Edit Transaction' : 'Add Transaction' }}</h5>
-    <app-transaction-form [editData]="editing" (saved)="onSaved()">
-    </app-transaction-form>
+  <!-- ADD / EDIT FORM -->
+  <div class="fm-card" style="margin-bottom: 1.5rem;">
+    <div class="fm-section-title">{{ editing ? 'Edit Transaction' : 'New Transaction' }}</div>
+    <app-transaction-form [editData]="editing" (saved)="onSaved()"></app-transaction-form>
   </div>
 
   <!-- TABLE -->
-  <div class="card p-3 shadow-sm">
-    <table mat-table [dataSource]="service.paginatedTransactions()" class="mat-elevation-z2 w-100">
+  <div class="fm-card" style="padding: 0; overflow: hidden;">
+    <table mat-table [dataSource]="service.paginatedTransactions()" style="width: 100%;">
 
       <ng-container matColumnDef="title">
-        <th mat-header-cell *matHeaderCellDef>Title</th>
-        <td mat-cell *matCellDef="let el">{{ el.title }}</td>
+        <th mat-header-cell *matHeaderCellDef style="padding: 14px 20px;">Title</th>
+        <td mat-cell *matCellDef="let el" style="padding: 14px 20px; font-weight: 500;">{{ el.title }}</td>
       </ng-container>
 
       <ng-container matColumnDef="amount">
-        <th mat-header-cell *matHeaderCellDef (click)="service.setSort('amount')">Amount ⇅</th>
-        <td mat-cell *matCellDef="let el" [style.color]="el | amountColor">
-          {{ el.amount | currency }}
+        <th mat-header-cell *matHeaderCellDef style="padding: 14px 20px; cursor: pointer;"
+            (click)="service.setSort('amount')">Amount ⇅</th>
+        <td mat-cell *matCellDef="let el" style="padding: 14px 20px; font-family: var(--font-display); font-size: 15px;"
+            [style.color]="el.type === 'income' ? 'var(--success)' : 'var(--danger)'">
+          {{ el.type === 'income' ? '+' : '-' }}{{ el.amount | currency }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="category">
-        <th mat-header-cell *matHeaderCellDef>Category</th>
-        <td mat-cell *matCellDef="let el">
-          <span class="badge" [style.background]="el.categoryId | categoryColor">
+        <th mat-header-cell *matHeaderCellDef style="padding: 14px 20px;">Category</th>
+        <td mat-cell *matCellDef="let el" style="padding: 14px 20px;">
+          <span class="fm-badge"
+                [style.background]="(el.categoryId | categoryColor) + '22'"
+                [style.color]="el.categoryId | categoryColor"
+                [style.border]="'1px solid ' + (el.categoryId | categoryColor) + '44'">
             {{ categoriesService.getById(el.categoryId)?.name }}
           </span>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="date">
-        <th mat-header-cell *matHeaderCellDef (click)="service.setSort('date')">Date ⇅</th>
-        <td mat-cell *matCellDef="let el">{{ el.date | date:'mediumDate' }}</td>
+        <th mat-header-cell *matHeaderCellDef style="padding: 14px 20px; cursor: pointer;"
+            (click)="service.setSort('date')">Date ⇅</th>
+        <td mat-cell *matCellDef="let el" style="padding: 14px 20px; color: var(--text-secondary);">
+          {{ el.date | date:'mediumDate' }}
+        </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef></th>
-        <td mat-cell *matCellDef="let el">
-          <button mat-icon-button color="primary" (click)="edit(el)">✏️</button>
-          <button mat-icon-button color="warn" (click)="delete(el.id)">🗑</button>
+        <th mat-header-cell *matHeaderCellDef style="padding: 14px 20px;"></th>
+        <td mat-cell *matCellDef="let el" style="padding: 14px 20px;">
+          <div style="display: flex; gap: 6px;">
+            <button class="fm-btn fm-btn-ghost" style="padding: 6px 12px; font-size: 12px;" (click)="edit(el)">Edit</button>
+            <button class="fm-btn fm-btn-danger" style="padding: 6px 12px; font-size: 12px;" (click)="delete(el.id)">Delete</button>
+          </div>
         </td>
       </ng-container>
 
@@ -134,58 +138,46 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
 
-    <mat-paginator class="mt-3"
-                   [length]="service.transactions().length"
-                   [pageSize]="5"
-                   [pageSizeOptions]="[5, 10, 20]"
-                   (page)="onPage($event)">
+    <mat-paginator
+      style="background: transparent; border-top: 1px solid var(--border); padding: 0 8px;"
+      [length]="service.transactions().length"
+      [pageSize]="5"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPage($event)">
     </mat-paginator>
   </div>
+
 </div>
 
 <!-- LIMIT MODAL -->
-<div *ngIf="showLimitModal"
-     style="position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-            display: flex; align-items: center; justify-content: center; z-index: 9999;">
-  <div class="card p-4 shadow-lg" style="max-width: 400px; width: 100%">
-    <h5 class="mb-1">⚙️ Balance Limit</h5>
-    <p class="text-muted small mb-3">
-      You'll see a warning when your balance drops to or below this amount.
-    </p>
+<div class="fm-modal-overlay" *ngIf="showLimitModal">
+  <div class="fm-modal">
+    <h5>Balance Limit</h5>
+    <p>You'll see a warning when your balance drops to or below this value.</p>
 
-    <label class="form-label">Limit amount</label>
-    <input type="number"
-           class="form-control mb-3"
-           placeholder="e.g. 500"
-           [(ngModel)]="limitInput" />
+    <label class="fm-section-title" style="display: block; margin-bottom: 6px;">Limit amount</label>
+    <input type="number" class="fm-input" placeholder="e.g. 500" [(ngModel)]="limitInput" style="margin-bottom: 1.5rem;" />
 
-    <div class="d-flex gap-2 justify-content-between">
-      <button class="btn btn-outline-danger btn-sm"
-              *ngIf="limitService.limit() !== null"
-              (click)="removeLimit()">
-        Remove Limit
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <button class="fm-btn fm-btn-danger" *ngIf="limitService.limit() !== null" (click)="removeLimit()">
+        Remove
       </button>
-      <div class="d-flex gap-2 ms-auto">
-        <button class="btn btn-outline-secondary" (click)="cancelLimit()">Cancel</button>
-        <button class="btn btn-primary" (click)="saveLimit()">Save</button>
+      <div style="display: flex; gap: 8px; margin-left: auto;">
+        <button class="fm-btn" (click)="cancelLimit()">Cancel</button>
+        <button class="fm-btn fm-btn-accent" (click)="saveLimit()">Save Limit</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- CONFIRM CLEAR MODAL -->
-<div *ngIf="showConfirmModal"
-     style="position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-            display: flex; align-items: center; justify-content: center; z-index: 9999;">
-  <div class="card p-4 shadow-lg" style="max-width: 420px; width: 100%">
-    <h5 class="mb-2">⚠️ Clear Old Transactions?</h5>
-    <p class="text-muted mb-4">
-      This will permanently delete all transactions older than
-      <strong>30 days</strong>. This action cannot be undone.
-    </p>
-    <div class="d-flex gap-2 justify-content-end">
-      <button class="btn btn-outline-secondary" (click)="cancelClear()">Cancel</button>
-      <button class="btn btn-danger" (click)="confirmClear()">Yes, Delete</button>
+<!-- CLEAR MODAL -->
+<div class="fm-modal-overlay" *ngIf="showConfirmModal">
+  <div class="fm-modal">
+    <h5>Clear Old Transactions?</h5>
+    <p>All transactions older than 30 days will be permanently deleted. This cannot be undone.</p>
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button class="fm-btn" (click)="cancelClear()">Cancel</button>
+      <button class="fm-btn fm-btn-danger" (click)="confirmClear()">Yes, Delete</button>
     </div>
   </div>
 </div>

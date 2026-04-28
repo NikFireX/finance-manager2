@@ -26,6 +26,21 @@ export class DashboardComponent {
     private router: Router
   ) {}
 
+  chartOptions = {
+  plugins: {
+    legend: {
+      labels: {
+        color: '#8b92a8',
+        font: { family: 'DM Sans', size: 12 },
+        padding: 16,
+        boxWidth: 10,
+        boxHeight: 10
+      }
+    }
+  },
+  cutout: '65%'
+};
+
   logout() {
     this.auth.logout();
     this.router.navigate(['/auth/login']);

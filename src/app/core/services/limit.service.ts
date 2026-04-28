@@ -13,7 +13,7 @@ interface LimitRecord {
 @Injectable({ providedIn: 'root' })
 export class LimitService {
 
-  private api = 'http://127.0.0.1:3000/limits';
+  private api = 'http://127.0.0.1:3000/limit';
   private _limit = signal<number | null>(null);
   private _recordId = signal<number | null>(null);
 

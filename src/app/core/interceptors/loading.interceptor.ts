@@ -8,7 +8,7 @@ export class LoadingInterceptor implements HttpInterceptor {
   constructor(private ui: UiService) {}
 
   intercept(req: any, next: any) {
-    if (req.url.includes('users') || req.url.includes('limits')) {
+    if (req.url.includes('users') || req.url.includes('/limit')) {
       return next.handle(req);
     }
 

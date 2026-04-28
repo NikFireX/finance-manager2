@@ -28,9 +28,7 @@ export class LoginComponent {
 
     this.auth.login(email!, password!).subscribe({
       next: () => {
-        this.router.navigate(['/transactions']).then(() => {
-          location.reload(); // быстрый фикс
-        });
+        this.router.navigate(['/transactions']);
       },
     });
   }

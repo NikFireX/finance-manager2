@@ -1,36 +1,37 @@
-<form [formGroup]="form" (ngSubmit)="submit()" class="row g-2">
+<form [formGroup]="form" (ngSubmit)="submit()" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; gap: 10px; align-items: end;">
 
-  <div class="col-3">
-    <input class="form-control" formControlName="title" placeholder="Title">
+  <div>
+    <label class="fm-section-title" style="margin-bottom: 5px; display: block;">Title</label>
+    <input class="fm-input" formControlName="title" placeholder="e.g. Groceries" />
   </div>
 
-  <div class="col-2">
-    <input class="form-control" type="number" formControlName="amount">
+  <div>
+    <label class="fm-section-title" style="margin-bottom: 5px; display: block;">Amount</label>
+    <input class="fm-input" type="number" formControlName="amount" placeholder="0.00" />
   </div>
 
-  <div class="col-2">
-    <select class="form-control" formControlName="type">
+  <div>
+    <label class="fm-section-title" style="margin-bottom: 5px; display: block;">Type</label>
+    <select class="fm-input" formControlName="type">
       <option value="income">Income</option>
       <option value="expense">Expense</option>
     </select>
   </div>
 
-  <div class="col-2">
-    <select class="form-control" formControlName="categoryId">
-      <option *ngFor="let c of categoriesService.categories()" [value]="c.id">
-        {{ c.name }}
-      </option>
+  <div>
+    <label class="fm-section-title" style="margin-bottom: 5px; display: block;">Category</label>
+    <select class="fm-input" formControlName="categoryId">
+      <option *ngFor="let c of categoriesService.categories()" [value]="c.id">{{ c.name }}</option>
     </select>
   </div>
 
-  <div class="col-2">
-    <input class="form-control" type="date" formControlName="date">
+  <div>
+    <label class="fm-section-title" style="margin-bottom: 5px; display: block;">Date</label>
+    <input class="fm-input" type="date" formControlName="date" />
   </div>
 
-  <div class="col-1">
-    <button class="btn btn-success w-100">
-      {{ editData ? '✓' : '+' }}
-    </button>
-  </div>
+  <button type="submit" class="fm-btn fm-btn-accent" style="padding: 10px 20px; white-space: nowrap;">
+    {{ editData ? 'Save' : '+ Add' }}
+  </button>
 
 </form>

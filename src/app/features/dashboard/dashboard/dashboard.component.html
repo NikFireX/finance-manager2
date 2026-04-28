@@ -1,126 +1,95 @@
-<div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom mb-2">
-  <span class="fw-bold fs-5">💰 Finance Manager</span>
-  <span class="text-muted small">{{ auth.user()?.email }}</span>
-  <div class="d-flex gap-2">
-    <a routerLink="/transactions" class="btn btn-outline-secondary btn-sm">← Transactions</a>
-    <button class="btn btn-outline-danger btn-sm" (click)="logout()">Logout</button>
+<!-- NAV -->
+<nav class="fm-nav">
+  <span class="fm-nav-brand">Financia</span>
+  <span class="fm-nav-user">{{ auth.user()?.email }}</span>
+  <div style="display: flex; gap: 8px;">
+    <a routerLink="/transactions" class="fm-btn">Transactions</a>
+    <button class="fm-btn fm-btn-danger" (click)="logout()">Sign Out</button>
   </div>
-</div>
+</nav>
 
-<div class="container mt-4">
-  <h2 class="mb-4">Dashboard</h2>
+<div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem;">
+
+  <h1 style="font-family: var(--font-display); font-size: 22px; margin: 0 0 1.5rem; color: var(--text-primary);">
+    Dashboard
+  </h1>
 
   <!-- PERIOD FILTER -->
-  <div class="card p-3 mb-4 shadow-sm">
-    <h6 class="mb-3 text-muted">Time Period</h6>
-
-    <div class="btn-group mb-3">
-      <button class="btn btn-sm"
-              [class.btn-primary]="period() === 'day'"
-              [class.btn-outline-primary]="period() !== 'day'"
-              (click)="setPeriod('day')">Day</button>
-      <button class="btn btn-sm"
-              [class.btn-primary]="period() === 'week'"
-              [class.btn-outline-primary]="period() !== 'week'"
-              (click)="setPeriod('week')">Week</button>
-      <button class="btn btn-sm"
-              [class.btn-primary]="period() === 'month'"
-              [class.btn-outline-primary]="period() !== 'month'"
-              (click)="setPeriod('month')">Month</button>
-      <button class="btn btn-sm"
-              [class.btn-primary]="period() === 'custom'"
-              [class.btn-outline-primary]="period() !== 'custom'"
-              (click)="setPeriod('custom')">Custom</button>
+  <div style="margin-bottom: 1.5rem;">
+    <div class="fm-period-group">
+      <button [class.active]="period() === 'day'" (click)="setPeriod('day')">Day</button>
+      <button [class.active]="period() === 'week'" (click)="setPeriod('week')">Week</button>
+      <button [class.active]="period() === 'month'" (click)="setPeriod('month')">Month</button>
+      <button [class.active]="period() === 'custom'" (click)="setPeriod('custom')">Custom</button>
     </div>
 
-    <!-- CUSTOM DATE RANGE -->
-    <div *ngIf="period() === 'custom'" class="d-flex gap-2 align-items-center">
-      <input type="date"
-             class="form-control form-control-sm"
-             style="max-width: 160px"
+    <div *ngIf="period() === 'custom'" style="display: flex; align-items: center; gap: 12px; margin-top: 12px;">
+      <input type="date" class="fm-input" style="max-width: 180px;"
              (change)="setCustomFrom($any($event.target).value)" />
-      <span class="text-muted">to</span>
-      <input type="date"
-             class="form-control form-control-sm"
-             style="max-width: 160px"
+      <span style="color: var(--text-muted); font-size: 13px;">to</span>
+      <input type="date" class="fm-input" style="max-width: 180px;"
              (change)="setCustomTo($any($event.target).value)" />
     </div>
   </div>
 
-  <!-- SUMMARY CARDS -->
-  <div class="row mb-4">
-    <div class="col-md-3">
-      <div class="card p-3 text-center shadow-sm">
-        <h6 class="text-muted">Income</h6>
-        <h4 class="text-success mb-0">{{ filteredIncome() | currency }}</h4>
-      </div>
+  <!-- STAT CARDS -->
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+    <div class="fm-stat">
+      <div class="fm-stat-label">Income</div>
+      <div class="fm-stat-value" style="color: var(--success);">{{ filteredIncome() | currency }}</div>
     </div>
-    <div class="col-md-3">
-      <div class="card p-3 text-center shadow-sm">
-        <h6 class="text-muted">Spent</h6>
-        <h4 class="text-danger mb-0">{{ filteredExpense() | currency }}</h4>
-      </div>
+    <div class="fm-stat">
+      <div class="fm-stat-label">Spent</div>
+      <div class="fm-stat-value" style="color: var(--danger);">{{ filteredExpense() | currency }}</div>
     </div>
-    <div class="col-md-3">
-      <div class="card p-3 text-center shadow-sm">
-        <h6 class="text-muted">Balance</h6>
-        <h4 class="mb-0"
-            [class.text-success]="filteredBalance() >= 0"
-            [class.text-danger]="filteredBalance() < 0">
-          {{ filteredBalance() | currency }}
-        </h4>
+    <div class="fm-stat">
+      <div class="fm-stat-label">Balance</div>
+      <div class="fm-stat-value"
+           [style.color]="filteredBalance() >= 0 ? 'var(--success)' : 'var(--danger)'">
+        {{ filteredBalance() | currency }}
       </div>
     </div>
   </div>
 
-  <div class="row">
+  <!-- CHART + CATEGORIES -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+
     <!-- CHART -->
-    <div class="col-md-6">
-      <div class="card p-4 shadow-sm">
-        <h5 class="mb-1">Spending Breakdown</h5>
-        <p class="text-muted small mb-3">{{ periodLabel() }}</p>
+    <div class="fm-card">
+      <div class="fm-section-title">Spending Breakdown</div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 1.5rem;">{{ periodLabel() }}</div>
 
-        <div *ngIf="!hasData()" class="text-muted text-center py-5">
-          No transactions in this period
-        </div>
-
-        <canvas *ngIf="hasData()"
-                baseChart
-                [data]="categoryChartData()"
-                [type]="doughnutChartType">
-        </canvas>
+      <div *ngIf="!hasData()"
+           style="display: flex; align-items: center; justify-content: center; height: 200px; color: var(--text-muted); font-size: 13px;">
+        No transactions in this period
       </div>
+
+      <canvas *ngIf="hasData()" baseChart [data]="categoryChartData()" [type]="doughnutChartType"
+              [options]="chartOptions">
+      </canvas>
     </div>
 
-    <!-- CATEGORY TOGGLES -->
-    <div class="col-md-6">
-      <div class="card p-4 shadow-sm">
-        <h5 class="mb-3">Categories</h5>
-        <p class="text-muted small mb-3">Click to show/hide in chart</p>
+    <!-- CATEGORIES -->
+    <div class="fm-card">
+      <div class="fm-section-title">Categories</div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 1rem;">Toggle to show/hide in chart</div>
 
-        <div class="d-flex flex-column gap-2">
-          <div *ngFor="let cat of allCategories()"
-               class="d-flex align-items-center justify-content-between p-2 rounded"
-               style="cursor: pointer; border: 2px solid transparent;"
-               [style.border-color]="isCategoryEnabled(cat.id) ? cat.color : '#dee2e6'"
-               [style.opacity]="isCategoryEnabled(cat.id) ? '1' : '0.4'"
-               (click)="toggleCategory(cat.id)">
-
-            <div class="d-flex align-items-center gap-2">
-              <div class="rounded-circle"
-                   style="width: 14px; height: 14px;"
-                   [style.background]="cat.color">
-              </div>
-              <span>{{ cat.name }}</span>
-            </div>
-
-            <span class="badge"
-                  [style.background]="isCategoryEnabled(cat.id) ? cat.color : '#aaa'">
-              {{ isCategoryEnabled(cat.id) ? 'ON' : 'OFF' }}
-            </span>
-          </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div *ngFor="let cat of allCategories()"
+             class="fm-cat-toggle"
+             [class.disabled]="!isCategoryEnabled(cat.id)"
+             (click)="toggleCategory(cat.id)">
+          <div class="fm-cat-dot" [style.background]="cat.color"></div>
+          <span class="fm-cat-name">{{ cat.name }}</span>
+          <span class="fm-cat-pill"
+                [style.background]="isCategoryEnabled(cat.id) ? cat.color + '22' : 'transparent'"
+                [style.color]="isCategoryEnabled(cat.id) ? cat.color : 'var(--text-muted)'"
+                [style.border]="'1px solid ' + (isCategoryEnabled(cat.id) ? cat.color + '55' : 'var(--border)')">
+            {{ isCategoryEnabled(cat.id) ? 'ON' : 'OFF' }}
+          </span>
         </div>
       </div>
     </div>
+
   </div>
 </div>
