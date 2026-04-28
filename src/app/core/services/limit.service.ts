@@ -12,8 +12,7 @@ interface LimitRecord {
 
 @Injectable({ providedIn: 'root' })
 export class LimitService {
-
-  private api = 'http://127.0.0.1:3000/limit';
+  private api = 'http://127.0.0.1:3000/limits';
   private _limit = signal<number | null>(null);
   private _recordId = signal<number | null>(null);
 
@@ -21,7 +20,7 @@ export class LimitService {
 
   constructor(
     private http: HttpClient,
-    private auth: AuthService
+    private auth: AuthService,
   ) {}
 
   load(): Observable<any> {
@@ -29,7 +28,7 @@ export class LimitService {
     if (!user) return of(null);
 
     return this.http.get<LimitRecord[]>(`${this.api}?userId=${user.id}`).pipe(
-      tap(records => {
+      tap((records) => {
         if (records.length) {
           this._limit.set(records[0].value);
           this._recordId.set(records[0].id!);
@@ -38,7 +37,7 @@ export class LimitService {
           this._recordId.set(null);
         }
       }),
-      catchError(() => of(null))
+      catchError(() => of(null)),
     );
   }
 
@@ -54,31 +53,35 @@ export class LimitService {
         tap(() => {
           this._limit.set(null);
           this._recordId.set(null);
-        })
+        }),
       );
     }
 
     const existingId = this._recordId();
 
     if (existingId) {
-      return this.http.put<LimitRecord>(`${this.api}/${existingId}`, {
-        userId: user.id,
-        value
-      }).pipe(
-        tap(record => {
-          this._limit.set(record.value);
+      return this.http
+        .put<LimitRecord>(`${this.api}/${existingId}`, {
+          userId: user.id,
+          value,
         })
-      );
+        .pipe(
+          tap((record) => {
+            this._limit.set(record.value);
+          }),
+        );
     }
 
-    return this.http.post<LimitRecord>(this.api, {
-      userId: user.id,
-      value
-    }).pipe(
-      tap(record => {
-        this._limit.set(record.value);
-        this._recordId.set(record.id!);
+    return this.http
+      .post<LimitRecord>(this.api, {
+        userId: user.id,
+        value,
       })
-    );
+      .pipe(
+        tap((record) => {
+          this._limit.set(record.value);
+          this._recordId.set(record.id!);
+        }),
+      );
   }
 }
